@@ -1,0 +1,13 @@
+clima_asuncion:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: airbyte_curso.duckdb
+      schema: clima
+      threads: 2
+    nube:
+      type: duckdb
+      path: "md:airbyte_curso"
+      schema: clima
+      threads: 2

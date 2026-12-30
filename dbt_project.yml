@@ -1,0 +1,13 @@
+name: clima_asuncion
+version: '1.0.0'
+config-version: 2
+profile: clima_asuncion
+model-paths: ["models"]
+models:
+  clima_asuncion:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

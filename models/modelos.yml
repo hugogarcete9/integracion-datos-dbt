@@ -1,0 +1,18 @@
+version: 2
+models:
+  - name: stg_openweather
+    description: Extrae las medidas de main y wind y convierte m/s a km/h.
+  - name: stg_weatherstack
+    description: Extrae la ciudad y las medidas métricas de location y current.
+  - name: int_clima
+    description: Conserva las extracciones de ambos proveedores y unifica las grafías de Asunción.
+  - name: obt_clima
+    description: Una fila por extracción de cada proveedor para Asunción, Paraguay.
+    columns:
+      - name: proveedor
+        data_tests: [not_null]
+      - name: fecha_extraccion
+        description: Instante registrado por Airbyte, distinto de la hora de observación.
+        data_tests: [not_null]
+      - name: temperatura_c
+        data_tests: [not_null]

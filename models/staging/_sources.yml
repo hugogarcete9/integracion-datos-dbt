@@ -1,0 +1,14 @@
+version: 2
+sources:
+  - name: openweather
+    database: airbyte_curso
+    schema: main
+    description: Conector personalizado de Airbyte para Asunción.
+    tables:
+      - name: openweather_openweather_asuncion
+  - name: weatherstack
+    database: airbyte_curso
+    schema: main
+    description: Flujo current_weather de Weatherstack para Asunción.
+    tables:
+      - name: weatherstack_current_weather
