@@ -1,18 +1,113 @@
 version: 2
+
 models:
   - name: stg_openweather
-    description: Extrae las medidas de main y wind y convierte m/s a km/h.
-  - name: stg_weatherstack
-    description: Extrae la ciudad y las medidas métricas de location y current.
-  - name: int_clima
-    description: Conserva las extracciones de ambos proveedores y unifica las grafías de Asunción.
-  - name: obt_clima
-    description: Una fila por extracción de cada proveedor para Asunción, Paraguay.
+    description: Extrae los datos de OpenWeather y convierte la velocidad del viento de m/s a km/h.
     columns:
       - name: proveedor
-        data_tests: [not_null]
+        description: Servicio que entregó el registro.
+      - name: ciudad_origen
+        description: Nombre recibido del proveedor antes de normalizarlo.
       - name: fecha_extraccion
-        description: Instante registrado por Airbyte, distinto de la hora de observación.
-        data_tests: [not_null]
+        description: Instante de extracción registrado por Airbyte.
       - name: temperatura_c
-        data_tests: [not_null]
+        description: Temperatura del aire en °C.
+      - name: sensacion_termica_c
+        description: Sensación térmica en °C.
+      - name: humedad_pct
+        description: Humedad relativa en porcentaje.
+      - name: presion_hpa
+        description: Presión atmosférica en hPa.
+      - name: viento_kmh
+        description: Velocidad del viento en km/h.
+
+  - name: stg_weatherstack
+    description: Extrae la ubicación y las medidas de Weatherstack en unidades métricas.
+    columns:
+      - name: proveedor
+        description: Servicio que entregó el registro.
+      - name: ciudad_origen
+        description: Nombre recibido del proveedor antes de normalizarlo.
+      - name: fecha_extraccion
+        description: Instante de extracción registrado por Airbyte.
+      - name: temperatura_c
+        description: Temperatura del aire en °C.
+      - name: sensacion_termica_c
+        description: Sensación térmica en °C.
+      - name: humedad_pct
+        description: Humedad relativa en porcentaje.
+      - name: presion_hpa
+        description: Presión atmosférica en hPa.
+      - name: viento_kmh
+        description: Velocidad del viento en km/h.
+
+  - name: int_clima
+    description: Une los registros de ambos servicios y normaliza el nombre de Asunción.
+    columns:
+      - name: proveedor
+        description: Servicio que entregó el registro.
+      - name: ciudad
+        description: Nombre normalizado de la localidad.
+      - name: pais
+        description: Código de país de dos letras.
+      - name: fecha_extraccion
+        description: Instante de extracción registrado por Airbyte.
+      - name: temperatura_c
+        description: Temperatura del aire en °C.
+      - name: sensacion_termica_c
+        description: Sensación térmica en °C.
+      - name: humedad_pct
+        description: Humedad relativa en porcentaje.
+      - name: presion_hpa
+        description: Presión atmosférica en hPa.
+      - name: viento_kmh
+        description: Velocidad del viento en km/h.
+
+  - name: obt_clima
+    description: Tabla de análisis con una fila por proveedor, localidad e instante de extracción.
+    columns:
+      - name: proveedor
+        description: Servicio que entregó el registro.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['OpenWeather', 'Weatherstack']
+      - name: ciudad
+        description: Nombre normalizado de la localidad.
+      - name: pais
+        description: Código de país de dos letras.
+      - name: fecha_extraccion
+        description: Instante de extracción registrado por Airbyte.
+        data_tests:
+          - not_null
+      - name: fecha
+        description: Día de extracción, que puede diferir del día de observación.
+      - name: temperatura_c
+        description: Temperatura del aire en °C.
+        data_tests:
+          - not_null
+      - name: sensacion_termica_c
+        description: Sensación térmica en °C.
+        data_tests:
+          - not_null
+      - name: humedad_pct
+        description: Humedad relativa en porcentaje.
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 0
+                max_value: 100
+      - name: presion_hpa
+        description: Presión atmosférica en hPa.
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 1
+      - name: viento_kmh
+        description: Velocidad del viento en km/h.
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 0
+

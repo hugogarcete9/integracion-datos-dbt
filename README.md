@@ -47,3 +47,31 @@ dbt docs serve --target nube
 Se generaron tres vistas y una tabla en el esquema clima
 de MotherDuck. La ejecución finalizó correctamente y se
 superaron las tres pruebas de calidad configuradas.
+
+## Clase 6 - Calidad y documentación de datos
+
+En esta práctica incorporé pruebas de calidad utilizando dbt y
+el paquete dbt-expectations. También documenté los modelos y
+sus principales columnas.
+
+Se implementaron 10 pruebas:
+
+- 5 pruebas genéricas de valores nulos y valores permitidos.
+- 3 pruebas con dbt-expectations para validar los rangos de
+  humedad, presión atmosférica y velocidad del viento.
+- 2 pruebas personalizadas para detectar extracciones duplicadas
+  y proveedores faltantes.
+
+Para instalar las dependencias y ejecutar las validaciones utilicé
+los comandos `dbt deps` y `dbt build --target nube`.
+
+Las 10 pruebas finalizaron correctamente, sin errores ni advertencias.
+
+### DAG actualizado
+
+![DAG Clase 6](docs/dag_tarea6.png)
+
+### Evidencias
+
+- [Resultado de las pruebas](docs/tests.png)
+- [Documentación del modelo](docs/documentacion.png)
